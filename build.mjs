@@ -24,8 +24,9 @@ const h100=i=>{const x=(i+.5)/100,d=Math.abs(x-.5);let h=30+((i*37)%7);
  if(d<.15) h=52+46*Math.pow(1-Math.pow(d/.15,1.7),.62);
  else if(d<.17) h=66; else if(Math.abs(d-.27)<.07) h=38+34*Math.pow(1-Math.pow(Math.abs(d-.27)/.07,2.1),.55);
  else if(Math.abs(d-.405)<.0101) h=88; return h.toFixed(1)};
+const dome=i=>{const d=Math.abs((i+.5)/100-.5);return Math.abs(d-.27)<.07||Math.abs(d-.405)<.0101||d<.15?'dome':''};
 const vinfo=n=>C.jild100.find(j=>n>=j.r[0]&&n<=j.r[1]);
-const facade=(btn,cap='')=>`<div class="facade${btn?' pick':''}"${btn?'':' aria-hidden="true"'}>${Array.from({length:100},(_,i)=>{const p=vinfo(i+1);return btn?`<button type="button" tabindex="${i?-1:0}" data-v="${i+1}" class="${p?'on':''}" style="--h:${h100(i)}%" aria-label="${esc(cap.replace('%',i+1))}"></button>`:`<i class="${p?'on':''}" style="--h:${h100(i)}%"></i>`}).join('')}</div>`;
+const facade=(btn,cap='')=>`<div class="facade${btn?' pick':''}"${btn?'':' aria-hidden="true"'}>${Array.from({length:100},(_,i)=>{const p=vinfo(i+1);return btn?`<button type="button" tabindex="${i?-1:0}" data-v="${i+1}" class="${p?'on':dome(i)}" style="--h:${h100(i)}%" aria-label="${esc(cap.replace('%',i+1))}"></button>`:`<i class="${p?'on':dome(i)}" style="--h:${h100(i)}%"></i>`}).join('')}</div>`;
 
 const paths=[];
 langs.forEach((lg,li)=>{
@@ -43,10 +44,10 @@ langs.forEach((lg,li)=>{
   if(!nf) paths.push(url);
   put(file,`<!DOCTYPE html>
 <html lang="${lg.code}"><head><meta charset="utf-8"><title>${esc(T1)}</title><meta name="claude:search" content="${esc(desc)}">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#18384D">${nf||DRAFT?'<meta name="robots" content="noindex">':''}
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#17213A">${nf||DRAFT?'<meta name="robots" content="noindex">':''}
 ${alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Navoi Studies"><meta property="og:title" content="${esc(T1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="preload" href="${A('fonts/serif-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="preload" href="${A('fonts/disp-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A('site.css')}?${ver}"><script>try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}</head>
 <body class="${cls}"><a class="skip" href="#main">${t('skip')}</a>
 <header class="top"><a class="logo" href="${L('')}" aria-label="Navoi Studies, ${t('home')}">navoistudies.</a>
@@ -55,14 +56,14 @@ ${alt}
 <button type="button" id="theme" class="ic" aria-label="${t('theme')}" title="${t('theme')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
 <button type="button" id="menu" class="ic" aria-controls="nav" aria-expanded="false" aria-label="${t('menu')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
 <main id="main">${body({L,A})}</main>
-<footer><div class="wrap foot"><div><a class="logo" href="${L('')}">navoistudies.</a><p>${t('tagline')}</p><p>${t('foot')}</p>${li?'':`<label class="switch"><input type="checkbox" id="script"> <span data-raw>Amaldagi imlo: sh, ch, oʻ, gʻ</span></label>`}</div>
+<footer><div class="tiles"></div><div class="wrap foot"><div><a class="logo" href="${L('')}">navoistudies.</a><p>${t('tagline')}</p><p>${t('foot')}</p>${li?'':`<label class="switch"><input type="checkbox" id="script"> <span data-raw>Amaldagi imlo: sh, ch, oʻ, gʻ</span></label>`}</div>
 <nav aria-label="Navoi Studies">${[...nav,['about/','n_about']].map(([q,k])=>`<a href="${L(q)}">${t(k)}</a>`).join('')}</nav>
 <div><h2>${t('chanH')}</h2>${C.channels.map(([n,u])=>`<a href="${u}" rel="noopener">${n}</a>`).join('')}<a href="https://akrommalik.uz" rel="noopener">akrommalik.uz</a></div></div></footer>
 <script src="${A('site.js')}?${ver}" defer></script></body></html>`);
  }
- const head=(h,p,x='')=>`<div class="phead"><div class="wrap"><h1>${h}</h1><p>${p}</p>${x}</div></div>`;
+ const head=(h,p,x='')=>`<div class="phead"><div class="wrap"><h1>${h}</h1><p>${p}</p>${x}</div></div><div class="tiles"></div>`;
  const search=(L,id)=>`<form class="search" role="search" action="${L('corpus/')}" method="get"><label class="vh" for="${id}">${t('search')}</label><input id="${id}" name="q" type="search" autocomplete="off" placeholder="${t('searchPh')}"><button>${t('search')}</button></form>`;
- const card=(w,L)=>`<a class="card g-${w.g}" href="${L(`works/${w.id}/`)}" data-g="${w.g}"><span class="lavha" lang="chg" dir="rtl">${w.ar}</span><span class="cb"><b>${title(w)}</b>${w.mean?`<span>${T(w.mean)}</span>`:''}<small>${dateOf(w)}</small></span></a>`;
+ const card=(w,L)=>`<a class="card g-${w.g}" href="${L(`works/${w.id}/`)}" data-g="${w.g}"><span class="lavha" lang="chg" dir="rtl"><span${w.ar.length>13?' class="long"':''}>${w.ar}</span></span><span class="cb"><b>${title(w)}</b>${w.mean?`<span>${T(w.mean)}</span>`:''}<small>${dateOf(w)}</small></span></a>`;
  const dateOf=w=>{if(!w.date)return t('undated');let d=w.date;
   if(w.decade)d=w.id==='mj'?['XV asr oxiri','late 15th century','конец XV в.','XV. yy. sonu'][li]:['1490-yillar','1490s','1490-е годы','1490’lar'][li];
   else if(w.approx)d=['taxminan %','c. %','около %','yaklaşık %'][li].replace('%',d);else if(w.after)d=['%-yildan keyin','after %','после %','% sonrası'][li].replace('%',d);return d};
@@ -77,20 +78,20 @@ ${alt}
  // ---- Bosh sahifa
  const picks=['fs-q068','bb-q002','si-q018','lm-q018','fs-q058','si-q041','ha-q016'].map(i=>ex.find(e=>e.id===i));
  page('',{h:'Navoi Studies',desc:`${t('tagline')}. ${t('heroP')}`,cls:'home',ld:{'@context':'https://schema.org','@type':'WebSite',name:'Navoi Studies',url:SITE+'/'+lg.dir,inLanguage:lg.code,description:t('tagline'),about:{'@type':'Person',name:t('name'),birthDate:'1441-02-09',deathDate:'1501-01-03'}},
- body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name')}</h1><p class="lead">${t('triad')}</p><p>${t('heroP')}</p>${search(L,'hq')}</div><p class="nast" lang="chg" dir="rtl">علی‌شیر نوایی</p></div>
- <a class="shelf" href="${L('volumes/')}">${facade()}<span class="wrap cap">${t('shelfCap')}</span></a></section>
+ body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name').replace(/ (\S+)$/,' <em>$1</em>')}</h1><p class="lead">${t('triad')}</p><p>${t('heroP')}</p>${search(L,'hq')}<dl class="stats">${[[works.length,'s_w'],[100,'s_v'],[ex.length,'s_e'],[C.kull.length,'s_k']].map(([n,k])=>`<div><dt>${n}</dt><dd>${t(k)}</dd></div>`).join('')}</dl></div><p class="shamsa" lang="chg" dir="rtl"><span><span>علی‌شیر</span> <span>نوایی</span></span></p></div>
+ <a class="shelf" href="${L('volumes/')}">${facade()}<span class="wrap cap">${t('shelfCap')}</span></a></section><div class="tiles"></div>
  <section class="hikmat"><div class="wrap"><h2 class="vh">${t('verseH')}</h2>${picks.map((e,i)=>`<figure${i?' hidden':''}><blockquote lang="chg">${verse(e)}</blockquote><figcaption><a href="${L(`works/${e.w}/#${e.id}`)}">${cite(e)}</a></figcaption></figure>`).join('')}<button type="button" class="btn" id="another">${t('another')}</button></div></section>
  <section class="wrap sec"><div class="sh"><h2>${t('worldH')}</h2><p>${t('worldP')}</p></div><div class="cards six">${['fs','gs','lt','ml','ha','mq'].map(i=>card(byId[i],L)).join('')}</div><p><a class="more" href="${L('works/')}">${t('allWorks')} (${works.length})</a></p></section>
  <section class="dark"><div class="wrap sec"><div class="sh"><h2>${t('msH')}</h2><p>${t('msP')}</p></div>${strip(L)}${legend}<p><a class="more" href="${L('manuscripts/')}">${t('msMore')}</a></p></div></section>
- <section class="wrap sec two"><div><h2>${t('lifeH')}</h2><ol class="mini">${C.life.filter(x=>x[5]).map(x=>`<li><b>${x[0]}</b><span>${T(x[2])}</span></li>`).join('')}</ol><p><a class="more" href="${L('life/')}">${t('lifeMore')}</a></p></div>
- <div><h2>${t('resH')}</h2><p>${t('resP')}</p><ol class="books">${C.five.map(x=>`<li>${T(x[0])}</li>`).join('')}</ol><p><a class="more" href="${L('research/')}">${t('resMore')}</a></p></div></section>`});
+ <section class="warm"><div class="wrap sec two"><div class="box"><h2>${t('lifeH')}</h2><ol class="mini">${C.life.filter(x=>x[5]).map(x=>`<li><b>${x[0]}</b><span>${T(x[2])}</span></li>`).join('')}</ol><p><a class="more" href="${L('life/')}">${t('lifeMore')}</a></p></div>
+ <div class="box"><h2>${t('resH')}</h2><p>${t('resP')}</p><ol class="books">${C.five.map(x=>`<li>${T(x[0])}</li>`).join('')}</ol><p><a class="more" href="${L('research/')}">${t('resMore')}</a></p></div></div></section>`});
 
  // ---- Asarlar
  page('works/',{h:t('n_works'),desc:t('worksP').replace('%n',works.length),body:({L})=>head(t('n_works'),t('worksP').replace('%n',works.length),`<div class="chips" id="gf" role="group" aria-label="${t('genre')}"><button type="button" aria-pressed="true" data-g="">${t('all')}</button>${Object.entries(groups).map(([k,v])=>`<button type="button" aria-pressed="false" data-g="${k}">${T(v)}</button>`).join('')}</div>`)+`<div class="wrap sec">${Object.entries(groups).map(([k,v])=>`<section class="grp" data-g="${k}"><h2>${T(v)}</h2><div class="cards">${works.filter(w=>w.g===k).map(w=>card(w,L)).join('')}</div></section>`).join('')}</div>`});
  works.forEach((w,i)=>{const es=exBy[w.id]||[],pv=works[i-1],nx=works[i+1];
   const rows=[[t('date'),dateOf(w)],[t('basis'),T(C.basis[w.basis])],w.mean&&[t('meaning'),T(w.mean)],[t('genre'),T(groups[w.g])],size(w)&&[t('extent'),size(w)],w.mat&&[t('ed'),t('edv',w.mat)],w.r808&&[t('inR'),t('leaves',w.r808.join('–'))],w.jild&&[t('in100'),t('vols',w.jild.join('–'))],[t('status'),`<span class="st wip">${t('prep')}</span>`],[t('idl'),`<code>navoistudies.org/works/${w.id}/</code>`]].filter(Boolean);
   page(`works/${w.id}/`,{h:title(w),desc:T(w.desc),ld:{'@context':'https://schema.org','@type':'Book',name:title(w),alternateName:[...new Set([...w.t,w.ar])],author:{'@type':'Person',name:'Alisher Navoi'},inLanguage:['df','sz','fa','mf'].includes(w.id)?'fa':'chg',description:T(w.desc),url:`${SITE}/${lg.dir}works/${w.id}/`},
-  body:({L})=>`<article><div class="whead g-${w.g}"><div class="wrap"><nav class="crumb" aria-label="${t('n_works')}"><a href="${L('works/')}">${t('n_works')}</a><span>${T(groups[w.g])}</span></nav><p class="nast" lang="chg" dir="rtl">${w.ar}</p><h1>${title(w)}</h1></div></div>
+  body:({L})=>`<article><div class="whead g-${w.g}"><div class="wrap"><nav class="crumb" aria-label="${t('n_works')}"><a href="${L('works/')}">${t('n_works')}</a><span>${T(groups[w.g])}</span></nav><p class="nast" lang="chg" dir="rtl">${w.ar}</p><h1>${title(w)}</h1></div></div><div class="tiles"></div>
   <div class="wrap wgrid"><aside><h2>${t('passport')}</h2><dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></aside>
   <div class="read"><p class="intro">${T(w.desc)}</p><p class="note">${t('prepP')}</p>
   ${es.length?`<div class="rh"><h2>${t('excerpts')}</h2><div class="az"><button type="button" class="ic" data-z="-1" aria-label="A− ${t('smaller')}">A−</button><button type="button" class="ic" data-z="1" aria-label="A+ ${t('bigger')}">A+</button></div></div>${li?`<p>${t('origNote')}</p>`:''}<ol class="exs${es.every(e=>e.l.every(x=>x.length<=38))?' duo':''}">${es.map(e=>`<li id="${e.id}"><blockquote lang="chg">${verse(e)}</blockquote><p class="src"><span>${cite(e)}</span> <span>${via(e)}</span></p><p class="act"><button type="button" data-copy="${esc(`“${e.l.join(' / ')}” — ${cite(e)}. ${SITE}/${lg.dir}works/${w.id}/#${e.id}`)}" data-ok="${t('copied')}">${t('copy')}</button><a href="#${e.id}">${t('link')}</a></p></li>`).join('')}</ol>`:`<h2>${t('excerpts')}</h2><p>${t('noExc')}</p>`}
@@ -100,8 +101,8 @@ ${alt}
 
  // ---- 100 jildlik
  const vj={vol:t('vol'),pub:t('pub'),plan:t('plan'),planP:t('planP'),by:t('prepBy'),ed:t('editor'),ef:t('eform'),prep:t('prep'),j:C.jild100.map(j=>({r:j.r,w:j.w,t:title(byId[j.w]),m:T(byId[j.w].mean),by:j.by}))};
- page('volumes/',{h:t('volH'),desc:t('volP'),body:({L})=>`<div class="hero vh1"><div class="wrap"><h1>${t('volH')}</h1><p>${t('volP')}</p></div>${facade(true,t('vol'))}</div>
- <div class="wrap sec two"><section id="vp" aria-live="polite" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"></section><section><h2>${t('legal')}</h2><p>${t('legalP')}</p><p><a href="https://lex.uz/uz/acts/-7369484">${t('legalLink')}</a></p></section></div>
+ page('volumes/',{h:t('volH'),desc:t('volP'),body:({L})=>`<div class="hero vh1"><div class="wrap"><h1>${t('volH')}</h1><p>${t('volP')}</p></div>${facade(true,t('vol'))}</div><div class="tiles"></div>
+ <div class="wrap sec two"><section class="box" id="vp" aria-live="polite" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"></section><section class="box"><h2>${t('legal')}</h2><p>${t('legalP')}</p><p><a href="https://lex.uz/uz/acts/-7369484">${t('legalLink')}</a></p></section></div>
  <div class="wrap sec"><div class="scroll"><table class="stack"><thead><tr><th>${t('n_vol')}</th><th>${t('n_works')}</th><th>${t('prepBy')}</th><th>${t('status')}</th></tr></thead><tbody>${C.jild100.map(j=>`<tr><td>${j.r.join('–')}</td><td><a href="${L(`works/${j.w}/`)}">${title(byId[j.w])}</a></td><td>${j.by||'—'}</td><td><span class="st ok">${t('pub')}, 2025</span></td></tr>`).join('')}<tr><td>16–100</td><td>—</td><td>—</td><td><span class="st wip">${t('plan')}</span></td></tr></tbody></table></div></div><script type="application/json" id="vd">${JSON.stringify(vj)}</script>`});
 
  // ---- Korpus

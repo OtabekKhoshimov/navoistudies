@@ -19,7 +19,7 @@ export const ui = {
  search:['Izlaş','Search','Искать','Ara'],
  // bosh sahifa
  heroP:['Buyuk mutafakkir merosini bir joyda öqiş, izlaş va manbasi bilan tekşiriş uçun oçiq ilmiy makon.','An open scholarly space to read, search and verify the great thinker’s legacy at its sources.','Открытое научное пространство, где наследие великого мыслителя можно читать, искать и проверять по источникам.','Büyük mütefekkirin mirasını tek yerde okumak, aramak ve kaynağıyla doğrulamak için açık bir ilim mekânı.'],
- shelfCap:['Yuz jild, bir meros. Yoruğ kitoblar — naşr etilgan 1–15-jildlar.','A hundred volumes, one legacy. The bright spines are volumes 1–15, already published.','Сто томов, одно наследие. Светлые корешки — изданные тома 1–15.','Yüz cilt, tek miras. Parlak sırtlar yayımlanmış 1–15. ciltlerdir.'],
+ shelfCap:['Yuz jild, bir meros. Zarhal kitoblar — naşr etilgan 1–15-jildlar.','A hundred volumes, one legacy. The gilded spines are volumes 1–15, already published.','Сто томов, одно наследие. Золотые корешки — изданные тома 1–15.','Yüz cilt, tek miras. Parlak sırtlar yayımlanmış 1–15. ciltlerdir.'],
  verseH:['Hikmat','A couplet','Бейт','Beyit'],
  another:['Boşqa bayt','Another couplet','Другой бейт','Başka beyit'],
  worldH:['Asarlar olami','The world of his works','Мир сочинений','Eserler dünyası'],
@@ -91,6 +91,7 @@ export const ui = {
  edsH:['Asarlarning köp jildlik naşrlari','Multi-volume editions','Многотомные издания','Çok ciltli yayınlar'],
  genH:['Navoiyşunoslar avlodlari','Generations of scholars','Поколения навоиведов','Araştırmacı kuşakları'],
  genP:['“Navoiyşunoslik asoslari”, 1-jildda taklif etilgan işçi model; çegaralari şartli.','A working model proposed in Foundations of Navoi Studies, vol. 1; the boundaries are approximate.','Рабочая модель, предложенная в «Основах навоиведения», т. 1; границы условны.','Nevâyî Araştırmalarının Temelleri, c. 1’de önerilen çalışma modeli; sınırlar yaklaşıktır.'],
+ s_w:['asar','works','сочинения','eser'],s_v:['jild','volumes','томов','cilt'],s_e:['manbali parça','sourced excerpts','фрагментов','kaynaklı parça'],s_k:['qölyozma kulliyot','manuscript collections','рукописных свода','yazma külliyat'],
  studH:['Yangi ilmiy işlar','Recent scholarship','Новые исследования','Yeni bilimsel çalışmalar'],
  catH:['Qölyozma kataloglari','Manuscript catalogues','Каталоги рукописей','Yazma katalogları'],
  // loyiha

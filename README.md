@@ -19,6 +19,7 @@ Natija `dist/` papkasida. Fayl sifatida ochiladigan koʻrinish uchun: `PREVIEW=1
 | `content/excerpts.json` | 368 parcha, har birida nashr sahifasi va monografiya izohi |
 | `build.mjs` | Sahifalar, sitemap, TEI/CSV/JSON maʼlumotlar |
 | `static/` | Uslub, skript, shriftlar (OFL), rasmlar |
+| `tools/ornament.mjs` | Bezaklar: shamsa, kitob muqovasi, koshin, belgi (`node tools/ornament.mjs`) |
 | `tools/extract_excerpts.py` | Monografiyadan parcha ajratuvchi |
 
 Koʻp tilli qiymatlar tartibi doim `[uz, en, ru, tr]`. Oʻzbekcha matn isloh qilingan imloda (ş, ç, ö, ğ) yoziladi; amaldagi imlo saytda avtomatik koʻrsatiladi.
