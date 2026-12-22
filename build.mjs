@@ -1,8 +1,10 @@
 // Statik sayt generatori. Bog'liqliklarsiz: `node build.mjs` -> dist/
+// SITE=https://... sayt manzili (standart: navoistudies.org). DRAFT=1 sinov nashri: qidiruv tizimlariga yopiq, CNAME'siz.
 // PREVIEW=1 bo'lsa havolalar index.html bilan yoziladi (fayl sifatida ochish uchun).
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 import {works,groups} from './content/works.mjs'; import * as C from './content/site.mjs';
-const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dist'), SITE='https://navoistudies.org', PREVIEW=!!process.env.PREVIEW;
+const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dist'), SITE=process.env.SITE||'https://navoistudies.org', DRAFT=!!process.env.DRAFT, PREVIEW=!!process.env.PREVIEW;
+const BASE=new URL(SITE).pathname.replace(/\/$/,'')+'/';
 const ex=JSON.parse(fs.readFileSync(path.join(root,'content/excerpts.json'),'utf8'));
 const {ui,langs}=C, byId=Object.fromEntries(works.map(w=>[w.id,w])), exBy=Object.groupBy(ex,e=>e.w);
 for(const e of ex) if(!byId[e.w]) throw Error('Nomaʼlum asar: '+e.w);
@@ -30,7 +32,7 @@ langs.forEach((lg,li)=>{
  const T=a=>Array.isArray(a)?a[li]:a, t=(k,v)=>{const s=ui[k][li];return v==null?s:s.replace('%',v)};
  const title=w=>T(w.t), num=n=>li==1?n.toLocaleString('en'):String(n).replace(/\B(?=(\d{3})+$)/g,' ');
  function page(p,{h,desc,body,cls='',ld,nf}){
-  const file=lg.dir+p+(nf?'':'index.html'), depth=(lg.dir+p).split('/').length-1, up=nf?'/':'../'.repeat(depth)||'./';
+  const file=lg.dir+p+(nf?'':'index.html'), depth=(lg.dir+p).split('/').length-1, up=nf?BASE:'../'.repeat(depth)||'./';
   const abs=(d,q)=>{const [a,hash]=q.split('#');return up+d+a+(PREVIEW&&(a===''||a.endsWith('/'))?'index.html':'')+(hash?'#'+hash:'')};
   const L=q=>abs(lg.dir,q), A=q=>up+q;
   const nav=[['volumes/','n_vol'],['works/','n_works'],['corpus/','n_corpus'],['manuscripts/','n_ms'],['life/','n_life'],['research/','n_res']];
@@ -41,7 +43,7 @@ langs.forEach((lg,li)=>{
   if(!nf) paths.push(url);
   put(file,`<!DOCTYPE html>
 <html lang="${lg.code}"><head><meta charset="utf-8"><title>${esc(T1)}</title><meta name="claude:search" content="${esc(desc)}">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#18384D">${nf?'<meta name="robots" content="noindex">':''}
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#18384D">${nf||DRAFT?'<meta name="robots" content="noindex">':''}
 ${alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Navoi Studies"><meta property="og:title" content="${esc(T1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="preload" href="${A('fonts/serif-latin.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -145,5 +147,5 @@ put('data/excerpts.tei.xml',`<?xml version="1.0" encoding="UTF-8"?>
 ${Object.entries(exBy).map(([k,v])=>`<div type="work" xml:id="${k}"><head>${esc(byId[k].t[0])}</head>\n${v.map(e=>`<lg type="excerpt" xml:id="${e.id}">${e.l.map(l=>`<l>${esc(l)}</l>`).join('')}<bibl>MAT ${byId[k].mat}, <biblScope unit="page">${e.p}</biblScope></bibl></lg>`).join('\n')}</div>`).join('\n')}
 </body></text></TEI>`);
 put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(u=>`<url><loc>${u}</loc></url>`).join('')}</urlset>`);
-put('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`); put('CNAME','navoistudies.org\n'); put('.nojekyll','');
+put('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`); if(!DRAFT)put('CNAME','navoistudies.org\n'); put('.nojekyll','');
 console.log(paths.length,'sahifa,',ex.length,'parça,',words.length,'söz');
