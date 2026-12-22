@@ -7,6 +7,8 @@ const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dis
 const BASE=new URL(SITE).pathname.replace(/\/$/,'')+'/';
 const ex=JSON.parse(fs.readFileSync(path.join(root,'content/excerpts.json'),'utf8'));
 const {ui,langs}=C, byId=Object.fromEntries(works.map(w=>[w.id,w])), exBy=Object.groupBy(ex,e=>e.w);
+const nas=new Set(fs.readFileSync(path.join(root,'tools/nastaliq.txt'),'utf8'));
+for(const w of works) for(const c of w.ar) if(!nas.has(c)) throw Error(`Nastaliq shriftida yoʻq harf: ${c} (${w.id}). README, "Shrift" boʻlimiga qarang.`);
 for(const e of ex) if(!byId[e.w]) throw Error('Nomaʼlum asar: '+e.w);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 fs.rmSync(out,{recursive:true,force:true}); fs.cpSync(path.join(root,'static'),out,{recursive:true});
@@ -31,7 +33,7 @@ const facade=(btn,cap='')=>`<div class="facade${btn?' pick':''}"${btn?'':' aria-
 const paths=[];
 langs.forEach((lg,li)=>{
  const T=a=>Array.isArray(a)?a[li]:a, t=(k,v)=>{const s=ui[k][li];return v==null?s:s.replace('%',v)};
- const title=w=>T(w.t), num=n=>li==1?n.toLocaleString('en'):String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+ const title=w=>T(w.t), pl=(n,s)=>{const f=s.split('|');return f.length<3?s:f[n%10===1&&n%100!==11?0:n%10>1&&n%10<5&&(n%100<12||n%100>14)?1:2]}, fill=(s,v)=>s.replace(/%([nm])/g,(_,k)=>num(v[k])).replace(/\{([nm]):([^}]*)\}/g,(_,k,f)=>pl(v[k],f)), num=n=>li==1?n.toLocaleString('en'):String(n).replace(/\B(?=(\d{3})+$)/g,' ');
  function page(p,{h,desc,body,cls='',ld,nf}){
   const file=lg.dir+p+(nf?'':'index.html'), depth=(lg.dir+p).split('/').length-1, up=nf?BASE:'../'.repeat(depth)||'./';
   const abs=(d,q)=>{const [a,hash]=q.split('#');return up+d+a+(PREVIEW&&(a===''||a.endsWith('/'))?'index.html':'')+(hash?'#'+hash:'')};
@@ -46,9 +48,9 @@ langs.forEach((lg,li)=>{
 <html lang="${lg.code}"><head><meta charset="utf-8"><title>${esc(T1)}</title><meta name="claude:search" content="${esc(desc)}">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#17213A">${nf||DRAFT?'<meta name="robots" content="noindex">':''}
 ${alt}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Navoi Studies"><meta property="og:title" content="${esc(T1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="preload" href="${A('fonts/disp-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${A('site.css')}?${ver}"><script>try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}</head>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Navoi Studies"><meta property="og:title" content="${esc(T1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(`${t('name')}. ${t('triad')}`)}"><meta property="og:locale" content="${['uz_UZ','en_US','ru_RU','tr_TR'][li]}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="icon" href="${A('favicon.ico')}" sizes="32x32"><link rel="apple-touch-icon" href="${A('img/touch.png')}"><link rel="preload" href="${A('fonts/disp-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${A('site.css')}?${ver}"><script>document.documentElement.classList.add('js');try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}</head>
 <body class="${cls}"><a class="skip" href="#main">${t('skip')}</a>
 <p class="beta">${t('beta')}</p>
 <header class="top"><a class="logo" href="${L('')}" aria-label="Navoi Studies, ${t('home')}">navoistudies.</a>
@@ -70,17 +72,19 @@ ${alt}
   else if(w.approx)d=['taxminan %','c. %','около %','yaklaşık %'][li].replace('%',d);else if(w.after)d=['%-yildan keyin','after %','после %','% sonrası'][li].replace('%',d);return d};
  const cite=e=>{const w=byId[e.w];return `${li==2?'Навои':'Navoiy'}. ${title(w)}. ${['MAT','MAT','MAT','MAT'][li]}, ${['%-tom','vol. %','т. %','c. %'][li].replace('%',w.mat)}, ${li?t('page')+' '+e.p:e.p+'-'+t('page')}`};
  const verse=e=>e.l.map((x,i)=>`<span>${esc(x)}</span>`).join('');
- const size=w=>w.size?Object.entries(w.size).map(([k,n])=>`${num(n)} ${T(C.units[k])}`).join(', ')+(w.sizeNote?` (${T(w.sizeNote)})`:''):null;
+ const size=w=>w.size?Object.entries(w.size).map(([k,n])=>`${num(n)} ${pl(n,T(C.units[k]))}`).join(', ')+(w.sizeNote?` (${T(w.sizeNote)})`:''):null;
  const rWorks=[...works.filter(w=>w.r808),{id:null,g:'lyric',r808:[4,5],t:['Xutbai devon','Khutba-yi divan','Хутба-йи диван','Hutbe-i Dîvân']}].sort((a,b)=>a.r808[0]-b.r808[0]);
  const strip=L=>`<div class="strip" role="img" aria-label="${esc(t('r808H'))}">${rWorks.map(w=>`<i class="g-${w.g}" style="flex-grow:${w.r808[1]-w.r808[0]+1}" title="${esc(title(w))}, ${w.r808.join('–')}">${w.r808[1]-w.r808[0]>44?`<span>${title(w)}</span>`:''}</i>`).join('')}</div>`;
  const legend=`<ul class="legend">${Object.entries(groups).map(([k,v])=>`<li><i class="g-${k}"></i>${T(v)}</li>`).join('')}</ul>`;
 
  const acard=(a,L,h='h2')=>`<a class="acard" href="${L(`articles/${a.id}/`)}"><small>${a.y}</small><${h}>${T(a.t)}</${h}><p>${T(a.d)}</p></a>`;
 
+ const sum=s=>s.length<=160?s:s.slice(0,157).replace(/[\s,;:.(«“]+\S*$/,'')+'…';
+
  // ---- Bosh sahifa
  const picks=['fs-q068','bb-q002','si-q018','lm-q018','fs-q058','si-q041','ha-q016'].map(i=>ex.find(e=>e.id===i));
  page('',{h:'Navoi Studies',desc:`${t('tagline')}. ${t('heroP')}`,cls:'home',ld:{'@context':'https://schema.org','@type':'WebSite',name:'Navoi Studies',url:SITE+'/'+lg.dir,inLanguage:lg.code,description:t('tagline'),about:{'@type':'Person',name:t('name'),birthDate:'1441-02-09',deathDate:'1501-01-03'}},
- body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name').replace(/ (\S+)$/,' <em>$1</em>')}</h1><p class="lead">${t("triad")}</p><p class="heroP">${t("heroP")}</p>${search(L,'hq')}<dl class="stats">${[[works.length,'s_w'],[100,'s_v'],[ex.length,'s_e'],[C.kull.length,'s_k']].map(([n,k])=>`<div><dt>${n}</dt><dd>${t(k)}</dd></div>`).join('')}</dl></div><p class="shamsa" lang="chg" dir="rtl"><span><span>علی‌شیر</span> <span>نوایی</span></span></p></div>
+ body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name').replace(/ (\S+)$/,' <em>$1</em>')}</h1><p class="lead">${t("triad")}</p><p class="heroP">${t("heroP")}</p>${search(L,'hq')}<dl class="stats">${[[works.length,'s_w'],[100,'s_v'],[ex.length,'s_e'],[C.kull.length,'s_k']].map(([n,k])=>`<div><dt>${n}</dt><dd>${pl(n,t(k))}</dd></div>`).join('')}</dl></div><p class="shamsa" lang="chg" dir="rtl"><span><span>علی‌شیر</span> <span>نوایی</span></span></p></div>
  <a class="shelf" href="${L('volumes/')}">${facade()}<span class="wrap cap">${t('shelfCap')}</span></a></section><div class="tiles"></div>
  <section class="hikmat"><div class="wrap"><h2 class="vh">${t('verseH')}</h2>${picks.map((e,i)=>`<figure${i?' hidden':''}><blockquote lang="chg">${verse(e)}</blockquote><figcaption><a href="${L(`works/${e.w}/#${e.id}`)}">${cite(e)}</a></figcaption></figure>`).join('')}<button type="button" class="btn" id="another">${t('another')}</button></div></section>
  <section class="wrap sec"><div class="sh"><h2>${t('worldH')}</h2><p>${t('worldP')}</p></div><div class="cards six">${['fs','gs','lt','ml','ha','mq'].map(i=>card(byId[i],L)).join('')}</div><p><a class="more" href="${L('works/')}">${t('allWorks')} (${works.length})</a></p></section>
@@ -90,7 +94,7 @@ ${alt}
  <div class="box"><h2>${t('edsH')}</h2><ol class="mini">${C.eds.map(([y,n,a])=>`<li><b>${y}</b><span>${T(a)}${n===100?'':', '+['% jild','% volumes','% т.','% cilt'][li].replace('%',n)}</span></li>`).join('')}</ol><p><a class="more" href="${L('research/')}">${t('resMore')}</a></p></div></div></section>`});
 
  // ---- Asarlar
- page('works/',{h:t('n_works'),desc:t('worksP').replace('%n',works.length),body:({L})=>head(t('n_works'),t('worksP').replace('%n',works.length),`<div class="chips" id="gf" role="group" aria-label="${t('genre')}"><button type="button" aria-pressed="true" data-g="">${t('all')}</button>${Object.entries(groups).map(([k,v])=>`<button type="button" aria-pressed="false" data-g="${k}">${T(v)}</button>`).join('')}</div>`)+`<div class="wrap sec">${Object.entries(groups).map(([k,v])=>`<section class="grp" data-g="${k}"><h2>${T(v)}</h2><div class="cards">${works.filter(w=>w.g===k).map(w=>card(w,L)).join('')}</div></section>`).join('')}</div>`});
+ page('works/',{h:t('n_works'),desc:fill(t('worksP'),{n:works.length}),body:({L})=>head(t('n_works'),fill(t('worksP'),{n:works.length}),`<div class="chips" id="gf" role="group" aria-label="${t('genre')}"><button type="button" aria-pressed="true" data-g="">${t('all')}</button>${Object.entries(groups).map(([k,v])=>`<button type="button" aria-pressed="false" data-g="${k}">${T(v)}</button>`).join('')}</div>`)+`<div class="wrap sec">${Object.entries(groups).map(([k,v])=>`<section class="grp" data-g="${k}"><h2>${T(v)}</h2><div class="cards">${works.filter(w=>w.g===k).map(w=>card(w,L)).join('')}</div></section>`).join('')}</div>`});
  works.forEach((w,i)=>{const es=exBy[w.id]||[],pv=works[i-1],nx=works[i+1];
   const rows=[[t('date'),dateOf(w)],[t('basis'),T(C.basis[w.basis])],w.mean&&[t('meaning'),T(w.mean)],[t('genre'),T(groups[w.g])],size(w)&&[t('extent'),size(w)],w.mat&&[t('ed'),t('edv',w.mat)],w.r808&&[t('inR'),t('leaves',w.r808.join('–'))],w.jild&&[t('in100'),t('vols',w.jild.join('–'))],[t('status'),`<span class="st wip">${t('prep')}</span>`],[t('idl'),`<code>navoistudies.org/works/${w.id}/</code>`]].filter(Boolean);
   page(`works/${w.id}/`,{h:title(w),desc:T(w.desc),ld:{'@context':'https://schema.org','@type':'Book',name:title(w),alternateName:[...new Set([...w.t,w.ar])],author:{'@type':'Person',name:'Alisher Navoi'},inLanguage:['df','sz','fa','mf'].includes(w.id)?'fa':'chg',description:T(w.desc),url:`${SITE}/${lg.dir}works/${w.id}/`},
@@ -105,15 +109,15 @@ ${alt}
  // ---- 100 jildlik
  const vj={vol:t('vol'),pub:t('pub'),plan:t('plan'),planP:t('planP'),by:t('prepBy'),ed:t('editor'),ef:t('eform'),prep:t('prep'),j:C.jild100.map(j=>({r:j.r,w:j.w,t:title(byId[j.w]),m:T(byId[j.w].mean),by:j.by}))};
  page('volumes/',{h:t('volH'),desc:t('volP'),body:({L})=>`<div class="hero vh1"><div class="wrap"><h1>${t('volH')}</h1><p>${t('volP')}</p></div>${facade(true,t('vol'))}</div><div class="tiles"></div>
- <div class="wrap sec two"><section class="box" id="vp" aria-live="polite" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"></section><section class="box"><h2>${t('legal')}</h2><p>${t('legalP')}</p><p><a href="https://lex.uz/uz/acts/-7369484">${t('legalLink')}</a></p></section></div>
+ <div class="wrap sec two"><section class="box" id="vp" aria-live="polite" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"><noscript><p>${t('nojs')}</p></noscript></section><section class="box"><h2>${t('legal')}</h2><p>${t('legalP')}</p><p><a href="https://lex.uz/uz/acts/-7369484">${t('legalLink')}</a></p></section></div>
  <div class="wrap sec"><div class="scroll"><table class="stack"><thead><tr><th>${t('n_vol')}</th><th>${t('n_works')}</th><th>${t('prepBy')}</th><th>${t('status')}</th></tr></thead><tbody>${C.jild100.map(j=>`<tr><td>${j.r.join('–')}</td><td><a href="${L(`works/${j.w}/`)}">${title(byId[j.w])}</a></td><td>${j.by||'—'}</td><td><span class="st ok">${t('pub')}, 2025</span></td></tr>`).join('')}<tr><td>16–100</td><td>—</td><td>—</td><td><span class="st wip">${t('plan')}</span></td></tr></tbody></table></div></div><script type="application/json" id="vd">${JSON.stringify(vj)}</script>`});
 
  // ---- Korpus
- const cj={found:t('found'),none:t('none'),wf:t('worksFound'),t:Object.fromEntries(works.map(w=>[w.id,[title(w),w.t[0],w.mat]])),c:['MAT, %m-tom, %p-bet','MAT, vol. %m, p. %p','MAT, т. %m, с. %p','MAT, c. %m, s. %p'][li]};
+ const cj={found:t('found'),none:t('none'),err:t('err'),wf:t('worksFound'),t:Object.fromEntries(works.map(w=>[w.id,[title(w),w.t[0],w.mat]])),c:['MAT, %m-tom, %p-bet','MAT, vol. %m, p. %p','MAT, т. %m, с. %p','MAT, c. %m, s. %p'][li]};
  const mx=freq[0][1];
- page('corpus/',{h:t('corpH'),desc:t('corpP').replace('%n',ex.length).replace('%m',num(words.length)),body:({L,A})=>head(t('corpH'),t('corpP').replace('%n',ex.length).replace('%m',num(words.length)),`<form class="search big" id="cf" role="search"><label class="vh" for="cq">${t('search')}</label><input id="cq" name="q" type="search" autocomplete="off" placeholder="${t('corpPh')}"><button>${t('search')}</button>
+ page('corpus/',{h:t('corpH'),desc:fill(t('corpP'),{n:ex.length,m:words.length}),body:({L,A})=>head(t('corpH'),fill(t('corpP'),{n:ex.length,m:words.length}),`<form class="search big" id="cf" role="search"><label class="vh" for="cq">${t('search')}</label><input id="cq" name="q" type="search" autocomplete="off" placeholder="${t('corpPh')}"><button>${t('search')}</button>
  <div class="opts"><label class="vh" for="cw">${t('n_works')}</label><select id="cw"><option value="">${t('allw')}</option>${works.filter(w=>exBy[w.id]).map(w=>`<option value="${w.id}">${title(w)} (${exBy[w.id].length})</option>`).join('')}</select><label class="vh" for="cm">${t('modeP')}</label><select id="cm"><option value="p">${t('modeP')}</option><option value="e">${t('modeE')}</option></select></div></form>`)+
- `<div class="wrap sec"><div id="cr" aria-live="polite" data-src="${A('data/excerpts.json')}" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"></div><section><h2>${t('freqH')}</h2><p>${t('freqP')}</p><div class="freq">${freq.map(([k,n])=>`<button type="button" data-q="${k}"><span lang="chg">${k}</span><i style="width:${(n/mx*100).toFixed(1)}%"></i><b>${n}</b></button>`).join('')}</div></section>
+ `<div class="wrap sec"><div id="cr" aria-live="polite" data-src="${A('data/excerpts.json')}" data-base="${L('works/')}" data-tail="${PREVIEW?'index.html':''}"><noscript><p class="note">${t('nojs')}</p></noscript></div><section><h2>${t('freqH')}</h2><p>${t('freqP')}</p><div class="freq">${freq.map(([k,n])=>`<button type="button" data-q="${k}"><span lang="chg">${k}</span><i style="width:${(n/mx*100).toFixed(1)}%"></i><b>${n}</b></button>`).join('')}</div></section>
  <section><h2>${t('dl')}</h2><p>${t('corpMeth')}</p><p class="dl"><a href="${A('data/excerpts.tei.xml')}" download>TEI XML</a><a href="${A('data/excerpts.csv')}" download>CSV</a><a href="${A('data/excerpts.json')}" download>JSON</a></p></section></div><script type="application/json" id="cd">${JSON.stringify(cj)}</script>`});
 
  // ---- Qo'lyozmalar
@@ -130,7 +134,7 @@ ${alt}
  // ---- Maqolalar
  page('articles/',{h:t('n_art'),desc:t('artP'),body:({L})=>head(t('n_art'),t('artP'))+`<div class="wrap sec"><div class="arts">${articles.map(a=>acard(a,L)).join('')}</div></div>`});
  articles.forEach((a,i)=>{const pv=articles[i-1],nx=articles[i+1];
-  page(`articles/${a.id}/`,{h:T(a.t),desc:T(a.d),ld:{'@context':'https://schema.org','@type':'Article',headline:T(a.t),description:T(a.d),inLanguage:lg.code,about:{'@type':'Person',name:t('name')},publisher:{'@type':'Organization',name:'Navoi Studies'},url:`${SITE}/${lg.dir}articles/${a.id}/`},
+  page(`articles/${a.id}/`,{h:T(a.t),desc:sum(`${T(a.d)} ${a.b[li][0]}`),ld:{'@context':'https://schema.org','@type':'Article',headline:T(a.t),description:T(a.d),inLanguage:lg.code,about:{'@type':'Person',name:t('name')},image:SITE+'/img/og.jpg',publisher:{'@type':'Organization',name:'Navoi Studies',url:SITE+'/'},url:`${SITE}/${lg.dir}articles/${a.id}/`},
   body:({L})=>`<article>${head(T(a.t),T(a.d))}<div class="wrap wgrid"><aside><h2>${t('artS')}</h2><dl><div><dt>${t('year')}</dt><dd>${a.y}</dd></div></dl><ul class="asrc">${a.w.map(w=>`<li><a href="${L(`works/${w}/`)}">${title(byId[w])}</a></li>`).join('')}${a.x.map(k=>`<li>${T(extra[k])}</li>`).join('')}</ul></aside>
   <div class="read art">${a.b[li].map(x=>`<p>${esc(x)}</p>`).join('')}
   <nav class="pn" aria-label="${t('n_art')}">${pv?`<a href="${L(`articles/${pv.id}/`)}"><small>${t('aPrev')}</small>${T(pv.t)}</a>`:'<span></span>'}${nx?`<a href="${L(`articles/${nx.id}/`)}"><small>${t('aNext')}</small>${T(nx.t)}</a>`:''}</nav><div><a class="more" href="${L('articles/')}">${t('artAll')}</a></div></div></div></article>`});
@@ -147,7 +151,7 @@ ${alt}
  <section class="dark"><div class="wrap sec"><h2>${t('procH')}</h2><ol class="steps">${C.steps.map(x=>`<li><h3>${T(x[0])}</h3><p>${T(x[1])}</p></li>`).join('')}</ol></div></section>
  <section class="wrap sec two"><div><h2>${t('stageH')}</h2><ul class="stage">${C.stage.map(([s,x])=>`<li><span class="st ${s}">${s==='ok'?['Tayyor','Ready','Готово','Hazır'][li]:t('prep')}</span>${T(x)}</li>`).join('')}</ul></div><div><h2>${t('legal')}</h2><p>${t('legalP')}</p><p><a href="https://lex.uz/uz/acts/-7369484">${t('legalLink')}</a></p><h2>${t('stH')}</h2><p class="dl">${C.standards.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</p></div></section>
  <section class="wrap sec"><h2>${t('srcH')}</h2><ol class="srcs">${C.sources.map(s=>`<li>${s}</li>`).join('')}</ol></section>`});
- if(!li) page('404.html',{h:t('nf'),desc:t('nfP'),nf:1,body:({L})=>head(t('nf'),t('nfP'),`<p><a class="btn" href="${L('')}">${t('home')}</a></p>`)});
+ if(!li) page('404.html',{h:t('nf'),desc:t('nfP'),nf:1,body:({L})=>head(t('nf'),t('nfP'),`<p><a class="btn" href="${L('')}">${t('home')}</a></p>`)+`<div class="wrap sec"><ul class="mini">${langs.slice(1).map((x,i)=>`<li lang="${x.code}"><b>${x.short}</b><span>${ui.nf[i+1]}. <a href="${L(x.dir)}">${ui.home[i+1]}</a></span></li>`).join('')}</ul></div>`});
 });
 
 // --- ochiq ma'lumot

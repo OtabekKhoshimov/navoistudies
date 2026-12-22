@@ -25,7 +25,6 @@ export const ui = {
  artH:['Hayotidan qisqa maqolalar','Short articles on his life','Короткие статьи о жизни','Hayatından kısa yazılar'],
  artP:['Hazrat Navoiy hayotidan qisqa hikoyalar. Har birida voqea qaysi manbaga tayangani körsatilgan.','Short pieces on the life of Hazrat Navoi. Each one names the sources it rests on.','Короткие рассказы о жизни Хазрата Навои. В каждом указано, на какие источники он опирается.','Hazret Nevâyî’nin hayatından kısa yazılar. Her birinde olayın hangi kaynağa dayandığı gösterilir.'],
  artAll:['Barça maqolalar','All articles','Все статьи','Bütün yazılar'], year:['Yil','Year','Год','Yıl'], aPrev:['Oldingi maqola','Previous article','Предыдущая статья','Önceki yazı'], aNext:['Keyingi maqola','Next article','Следующая статья','Sonraki yazı'], artS:['Manbalar','Sources','Источники','Kaynaklar'],
- 
  shelfCap:['Yuz jild, bir meros. Zarhal kitoblar — naşr etilgan 1–15-jildlar.','A hundred volumes, one legacy. The gilded spines are volumes 1–15, already published.','Сто томов, одно наследие. Золотые корешки — изданные тома 1–15.','Yüz cilt, tek miras. Parlak sırtlar yayımlanmış 1–15. ciltlerdir.'],
  verseH:['Hikmat','A couplet','Бейт','Beyit'],
  another:['Boşqa bayt','Another couplet','Другой бейт','Başka beyit'],
@@ -38,7 +37,6 @@ export const ui = {
  lifeH:['Oltmiş yillik umr','A life of sixty years','Шестьдесят лет жизни','Altmış yıllık ömür'],
  lifeMore:['Hayot yöli va ijod xronologiyasi','Life and chronology of works','Жизнь и хронология творчества','Hayatı ve eserlerinin kronolojisi'],
  
- 
  resMore:['Tadqiqotlar bölimi','Go to research','К разделу исследований','Araştırmalar bölümü'],
  // asar
  passport:['Asar pasporti','Record','Паспорт сочинения','Eser künyesi'], date:['Sana','Date','Дата','Tarih'], basis:['Sana asosi','Evidence for the date','Основание датировки','Tarihin dayanağı'],
@@ -49,18 +47,18 @@ export const ui = {
  idl:['Barqaror ID','Stable ID','Постоянный ID','Kalıcı kimlik'],
  status:['Töliq matn','Full text','Полный текст','Tam metin'], prep:['Tayyorlanmoqda','In preparation','Готовится','Hazırlanıyor'],
  prepP:['Töliq matn tasdiqlangan elektron naşr topşirilgaç eʼlon qilinadi. Hozir manbasi va sahifasi aniq körsatilgan parçalarni öqiş mumkin.','The full text will be published once the approved electronic edition is delivered. For now you can read excerpts with their source and page.','Полный текст будет опубликован после передачи утверждённого электронного издания. Пока доступны отрывки с точным указанием источника и страницы.','Tam metin, onaylı elektronik baskı teslim edilince yayımlanacak. Şimdilik kaynağı ve sayfası belirtilen parçalar okunabilir.'],
- excerpts:['Asardan parçalar','Excerpts','Отрывки','Eserden parçalar'], excN:['ta parça','excerpts','отрывков','parça'],
+ excerpts:['Asardan parçalar','Excerpts','Отрывки','Eserden parçalar'],
  origNote:['','The excerpts are in the original Turki, in Latin transliteration.','Отрывки даны на языке оригинала (тюрки) в латинской транслитерации.','Parçalar Türkçe aslıyla, Latin harfleriyle verilmiştir.'],
  noExc:['Bu asardan tekşirilgan parçalar hali kiritilmagan.','No verified excerpts from this work have been added yet.','Проверенные отрывки из этого сочинения пока не добавлены.','Bu eserden doğrulanmış parça henüz eklenmedi.'],
  copy:['Iqtibos oliş','Copy citation','Копировать цитату','Alıntıyı kopyala'], copied:['Nusxalandi','Copied','Скопировано','Kopyalandı'], link:['Havola','Link','Ссылка','Bağlantı'],
  page:['bet','p.','с.','s.'], bigger:['Matnni kattalaştiriş','Larger text','Крупнее','Büyüt'], smaller:['Matnni kiçraytiriş','Smaller text','Мельче','Küçült'],
  prev:['Oldingi asar','Previous work','Предыдущее','Önceki eser'], next:['Keyingi asar','Next work','Следующее','Sonraki eser'],
- worksP:['%n asar beş turkumda. Sanalar qaysi dalilga tayangani har bir asar sahifasida oçiq körsatilgan.','%n works in five groups. Each page states openly what evidence its date rests on.','%n сочинения в пяти разделах. На странице каждого открыто указано, на чём основана датировка.','Beş grupta %n eser. Her sayfada tarihin hangi delile dayandığı açıkça belirtilir.'],
+ worksP:['%n asar beş turkumda. Sanalar qaysi dalilga tayangani har bir asar sahifasida oçiq körsatilgan.','%n works in five groups. Each page states openly what evidence its date rests on.','%n {n:сочинение|сочинения|сочинений} в пяти разделах. На странице каждого открыто указано, на чём основана датировка.','Beş grupta %n eser. Her sayfada tarihin hangi delile dayandığı açıkça belirtilir.'],
  all:['Barçasi','All','Все','Tümü'], undated:['Sanasi nomaʼlum','Undated','Без даты','Tarihsiz'],
  // 100 jildlik
  volH:['Alişer Navoiy asarlarining 100 jildligi','The hundred-volume Navoi','Стотомное издание Навои','Nevâyî’nin yüz ciltlik eserleri'],
  volP:['Har bir sahifada asl matn, nasriy bayon va luğat beriladigan ommabop naşr. 2025-yilda dastlabki 15 jild çop etildi, işni 2027-yilgaça yakunlaş rejalaştirilgan.','A popular edition giving the original text, a prose paraphrase and a glossary on every page. The first 15 volumes appeared in 2025; completion is planned by 2027.','Популярное издание: на каждой странице оригинал, прозаический пересказ и словарь. Первые 15 томов вышли в 2025 г., завершение запланировано к 2027 г.','Her sayfada asıl metin, nesre çeviri ve sözlük veren popüler baskı. İlk 15 cilt 2025’te çıktı; 2027’ye kadar tamamlanması planlanıyor.'],
- volPick:['Jildni tanlang','Choose a volume','Выберите том','Bir cilt seçin'], vol:['%-jild','Volume %','Том %','%. cilt'],
+ vol:['%-jild','Volume %','Том %','%. cilt'],
  pub:['Naşr etilgan','Published','Издан','Yayımlandı'], plan:['Mazmuni hali kiritilmagan','Contents not yet recorded','Состав ещё не внесён','İçeriği henüz girilmedi'],
  planP:['Bu jild tarkibi naşriyot maʼlumoti kelgaç töldiriladi.','The contents of this volume will be added once the publisher’s data arrive.','Состав тома будет внесён после получения данных издательства.','Bu cildin içeriği yayınevi verileri gelince eklenecek.'],
  prepBy:['Naşrga tayyorlaganlar','Prepared by','Подготовили','Yayına hazırlayanlar'], editor:['Masʼul muharrir: M. Muhiddinov','Editor-in-charge: M. Muhiddinov','Ответственный редактор: М. Мухиддинов','Sorumlu editör: M. Muhiddinov'],
@@ -69,7 +67,7 @@ export const ui = {
  legalLink:['Qaror matni, lex.uz','Text of the resolution, lex.uz','Текст постановления, lex.uz','Karar metni, lex.uz'],
  // korpus
  corpH:['Matn korpusi','Text corpus','Корпус текстов','Metin derlemi'],
- corpP:['%n ta tekşirilgan parça, %m söz. Qidiruv isloh qilingan, amaldagi va kirill yozuvidagi sörovni birday tuşunadi.','%n verified excerpts, %m words. Search accepts the reformed and current Uzbek Latin scripts and Cyrillic alike.','%n проверенных отрывков, %m слов. Поиск одинаково понимает реформированную и действующую латиницу и кириллицу.','%n doğrulanmış parça, %m kelime. Arama, yenilenmiş ve yürürlükteki Latin alfabesini ve Kirili aynı şekilde anlar.'],
+ corpP:['%n ta tekşirilgan parça, %m söz. Qidiruv isloh qilingan, amaldagi va kirill yozuvidagi sörovni birday tuşunadi.','%n verified excerpts, %m words. Search accepts the reformed and current Uzbek Latin scripts and Cyrillic alike.','%n {n:проверенный отрывок|проверенных отрывка|проверенных отрывков}, %m {m:слово|слова|слов}. Поиск одинаково понимает реформированную и действующую латиницу и кириллицу.','%n doğrulanmış parça, %m kelime. Arama, yenilenmiş ve yürürlükteki Latin alfabesini ve Kirili aynı şekilde anlar.'],
  corpPh:['Masalan: köngul, navo, ишқ','For example: köngul, navo, ишқ','Например: köngul, navo, ишқ','Örneğin: köngul, navo, ишқ'],
  allw:['Barça asarlar','All works','Все сочинения','Bütün eserler'], modeP:['Söz boşi böyiça','Word beginnings','По началу слова','Kelime başına göre'], modeE:['Aniq söz','Exact word','Точное слово','Tam kelime'],
  found:['Topildi: %','Found: %','Найдено: %','Bulundu: %'], none:['Heç narsa topilmadi. Boşqa yozuvda yoki qisqaroq şaklda izlab köring.','Nothing found. Try another spelling or a shorter form.','Ничего не найдено. Попробуйте другое написание или более короткую форму.','Sonuç yok. Başka bir yazım veya daha kısa bir biçim deneyin.'],
@@ -77,6 +75,8 @@ export const ui = {
  corpMeth:["Korpus hozirça namunaviy: u asarlarning töliq matnini emas, 20 tomlik “Mukammal asarlar töplami”dan sahifasi bilan olingan baytlarni qamraydi. Lemma va morfologik tahlil qöllanmagan, çastota sözşakl böyiça hisoblangan.", "The corpus is a pilot: it covers couplets cited by page from the 20-volume Complete Works, not the full texts. No lemmatisation is applied; frequencies count word forms.", "Корпус пилотный: он охватывает не полные тексты, а бейты со ссылкой на страницы 20-томного «Полного собрания сочинений». Лемматизация не применяется, частота считается по словоформам.", "Derlem şimdilik örnek niteliğindedir: eserlerin tam metnini değil, 20 ciltlik “Mükemmel Eserler Külliyatı”ndan sayfasıyla alınan beyitleri kapsar. Lemma ve biçim çözümlemesi uygulanmamıştır, sıklık sözcük biçimine göre hesaplanmıştır."],
  dl:['Maʼlumotni yuklab oliş','Download the data','Скачать данные','Verileri indir'],
  worksFound:['Asarlar','Works','Сочинения','Eserler'],
+ nojs:['Bu bölim işlaşi uçun brauzerda JavaScript yoqilgan bölişi kerak.','This section needs JavaScript to be enabled in the browser.','Для работы этого раздела включите JavaScript в браузере.','Bu bölümün çalışması için tarayıcıda JavaScript açık olmalıdır.'],
+ err:['Maʼlumot yuklanmadi. Internet aloqasini tekşirib, qayta urinib köring.','The data did not load. Check your connection and try again.','Данные не загрузились. Проверьте соединение и попробуйте ещё раз.','Veriler yüklenemedi. Bağlantınızı denetleyip yeniden deneyin.'],
  // qo'lyozma
  msPageP:['Navoiy kulliyoti — uning asarlarini bir muqovada jamlagan qölyozma. Quyida jahon fondlaridagi yetti kulliyot va ularning tekşirilgan tavsifi keltirilgan.','A kulliyat gathers Navoi’s works between two covers. Below are seven such manuscripts in collections around the world, with verified descriptions.','Куллийат — рукопись, объединяющая сочинения Навои под одним переплётом. Ниже — семь таких сводов в собраниях мира с проверенными описаниями.','Külliyat, Nevâyî’nin eserlerini tek ciltte toplayan yazmadır. Aşağıda dünya koleksiyonlarındaki yedi külliyat ve doğrulanmış tavsifleri yer alır.'],
  r808H:['Revan 808 ning tuzilişi','The structure of Revan 808','Структура рукописи Реван 808','Revan 808’in yapısı'],
@@ -87,18 +87,16 @@ export const ui = {
  unk:['nomaʼlum','unknown','неизвестно','bilinmiyor'],
  fondH:['Fondlardagi nusxalar soni','Copies held in collections','Число списков в собраниях','Koleksiyonlardaki nüsha sayısı'],
  fondP:['Raqamlar turli yillarda va turli hisob birligida (nusxa, jild, yozuv) keltirilgan, şuning uçun ularni özaro qöşib yoki soliştirib bölmaydi.','The figures come from different years and count different units (copies, volumes, records), so they cannot be added up or compared directly.','Цифры относятся к разным годам и единицам учёта (списки, тома, записи), поэтому их нельзя суммировать или прямо сравнивать.','Rakamlar farklı yıllara ve sayım birimlerine (nüsha, cilt, kayıt) aittir; toplanamaz ve doğrudan karşılaştırılamaz.'],
- f1:['Fond','Collection','Собрание','Koleksiyon'], f2:['Nusxalar','Copies','Списков','Nüsha'], f3:['Hisob muallifi','Counted by','Автор подсчёта','Sayımı yapan'],
  // hayot
  lifeP:['1441–1501. Şoir, mutafakkir, davlat arbobi va homiy. Har bir voqea yonida uning manbasi körsatilgan.','1441–1501. Poet, thinker, statesman and patron. Each event is given with its source.','1441–1501. Поэт, мыслитель, государственный деятель и меценат. У каждого события указан источник.','1441–1501. Şair, mütefekkir, devlet adamı ve hami. Her olayın yanında kaynağı verilmiştir.'],
  chronH:['Ijod xronologiyasi','Chronology of the works','Хронология творчества','Eserlerin kronolojisi'],
  chronP:['Töliq rangli çiziq: sana şoirning öz taʼrixiga yoki sanali kolofonga tayanadi. Yöl-yöl çiziq: nisbiy dalil yoki tadqiqotçilar xulosasi.','Solid bars: the date rests on the poet’s own chronogram or a dated colophon. Striped bars: indirect evidence or scholarly inference.','Сплошная полоса: дата опирается на хронограмму поэта или датированный колофон. Штриховая: косвенные данные или вывод исследователей.','Dolu çubuk: tarih, şairin kendi kaydına veya tarihli ferağ kaydına dayanır. Çizgili çubuk: dolaylı delil veya araştırmacı çıkarımı.'],
  // tadqiqot
  resPageP:["Navoiyşunoslikning tayanç naşrlari, olimlar avlodlari va yangi ilmiy işlar.", "The key editions, the generations of scholars and recent work.", "Опорные издания, поколения исследователей и новые работы.", "Alanın temel yayınları, araştırmacı kuşakları ve yeni çalışmalar."],
- 
  edsH:['Asarlarning köp jildlik naşrlari','Multi-volume editions','Многотомные издания','Çok ciltli yayınlar'],
  genH:['Navoiyşunoslar avlodlari','Generations of scholars','Поколения навоиведов','Araştırmacı kuşakları'],
  genP:["Bu şartli model: davrlar orasidagi çegaralar taxminiy.", "This is a working model; the boundaries between periods are approximate.", "Это условная модель: границы между периодами приблизительны.", "Bu bir çalışma modelidir; dönemler arasındaki sınırlar yaklaşıktır."],
- s_w:['asar','works','сочинения','eser'],s_v:['jild','volumes','томов','cilt'],s_e:['manbali parça','sourced excerpts','фрагментов','kaynaklı parça'],s_k:['qölyozma kulliyot','manuscript collections','рукописных свода','yazma külliyat'],
+ s_w:['asar','works','сочинение|сочинения|сочинений','eser'],s_v:['jild','volumes','том|тома|томов','cilt'],s_e:['manbali parça','sourced excerpts','фрагмент|фрагмента|фрагментов','kaynaklı parça'],s_k:['qölyozma kulliyot','manuscript collections','рукописный свод|рукописных свода|рукописных сводов','yazma külliyat'],
  studH:['Yangi ilmiy işlar','Recent scholarship','Новые исследования','Yeni bilimsel çalışmalar'],
  catH:['Qölyozma kataloglari','Manuscript catalogues','Каталоги рукописей','Yazma katalogları'],
  // loyiha
@@ -112,10 +110,10 @@ export const ui = {
  foot:['Asl matn, izoh va talqin har doim alohida belgilanadi.','Original text, commentary and interpretation are always marked apart.','Оригинал, комментарий и толкование всегда разграничены.','Asıl metin, açıklama ve yorum daima ayrı gösterilir.'],
 };
 export const units = {
- poem:['şeʼr','poems','стихотворений','şiir'],ghazal:['ğazal','ghazals','газелей','gazel'],qita:['qitʼa','qitas','кыта','kıta'],rubai:['ruboiy','rubais','рубаи','rubai'],
- qasida:['qasida','qasidas','касыды','kaside'],chapter:['bob','chapters','глав','bölüm'],couplet:['bayt','couplets','бейтов','beyit'],story:['hikoyat','accounts','рассказов','hikâye'],
- hadith:['hadis','hadiths','хадисов','hadis'],wisdom:['hikmat','maxims','изречений','hikmet'],person:['şaxs','persons','персоналий','kişi'],majlis:['majlis','assemblies','собраний','meclis'],
- verb:['feʼl','verbs','глаголов','fiil'],bahr:['bahr','bahrs','бахров','bahir'],metre:['vazn','metres','размеров','vezin'],dynasty:['tabaqa','dynasties','династии','tabaka'],part:['qism','parts','части','bölüm'],letter:['maktub','letters','писем','mektup']};
+ poem:['şeʼr','poems','стихотворение|стихотворения|стихотворений','şiir'],ghazal:['ğazal','ghazals','газель|газели|газелей','gazel'],qita:['qitʼa','qitas','кыта','kıta'],rubai:['ruboiy','rubais','рубаи','rubai'],
+ qasida:['qasida','qasidas','касыда|касыды|касыд','kaside'],chapter:['bob','chapters','глава|главы|глав','bölüm'],couplet:['bayt','couplets','бейт|бейта|бейтов','beyit'],story:['hikoyat','accounts','рассказ|рассказа|рассказов','hikâye'],
+ hadith:['hadis','hadiths','хадис|хадиса|хадисов','hadis'],wisdom:['hikmat','maxims','изречение|изречения|изречений','hikmet'],person:['şaxs','persons','персоналия|персоналии|персоналий','kişi'],majlis:['majlis','assemblies','собрание|собрания|собраний','meclis'],
+ verb:['feʼl','verbs','глагол|глагола|глаголов','fiil'],bahr:['bahr','bahrs','бахр|бахра|бахров','bahir'],metre:['vazn','metres','размер|размера|размеров','vezin'],dynasty:['tabaqa','dynasties','династия|династии|династий','tabaka'],part:['qism','parts','часть|части|частей','bölüm'],letter:['maktub','letters','письмо|письма|писем','mektup']};
 export const basis = {
  a:['Şoirning öz taʼrixi','The poet’s own date','Датировка самого поэта','Şairin kendi kaydı'],
  r:['Asar içidagi nisbiy dalil','Internal, relative evidence','Косвенные данные самого текста','Metin içi dolaylı delil'],
@@ -203,5 +201,5 @@ export const sources = [
 /* Alohida asarga bagʻishlangan yangi ilmiy ishlar: [asar, yil, muallif, nom, tavsif, havola] */
 export const studies = [
  ['ha','2024',['Akrom Malik','Akrom Malik','Акром Малик','Akrom Malik'],['“Hayratul-abror” şarhi','Commentary on the Hayrat al-abrar','Комментарий к «Хайрат ал-абрар»','Hayretü’l-ebrâr Şerhi'],['Asl matn, nasriy bayon, izohlar va luğat. “TAVFIQNAŞR”.','Original text, prose rendering, notes and glossary. TAVFIQNASHR.','Оригинал, прозаическое изложение, примечания и словарь. TAVFIQNASHR.','Asıl metin, nesre çeviri, notlar ve sözlük. TAVFIQNASHR.'],'https://akrommalik.uz/loyihalar/'],
- ['gs','2026',['Akrom Malik','Akrom Malik','Акром Малик','Akrom Malik'],['“Ğaroyibus-siğar” devoni kontekstining nazariy masalalari','Theoretical questions of context in the Gharaib al-sighar','Теоретические вопросы контекста дивана «Гараиб ас-сигар»','Garâibü’s-sıgar divanı bağlamının kuramsal meseleleri'],['PhD dissertatsiyasi. Alişer Navoiy nomidagi Toşkent davlat özbek tili va adabiyoti universiteti.','PhD dissertation. Alisher Navoi Tashkent State University of Uzbek Language and Literature.','Диссертация PhD. Ташкентский государственный университет узбекского языка и литературы имени Алишера Навои.','Doktora tezi. Ali Şir Nevâyî Taşkent Devlet Özbek Dili ve Edebiyatı Üniversitesi.'],'https://akrommalik.uz/haqida/'],
+ ['gs','2026',['Akrom Malik','Akrom Malik','Акром Малик','Akrom Malik'],['“Ğaroyibus-siğar” devoni kontekstining nazariy masalalari','Theoretical questions of context in the Gharayib al-sighar','Теоретические вопросы контекста дивана «Гараиб ас-сигар»','Garâibü’s-sıgar divanı bağlamının kuramsal meseleleri'],['PhD dissertatsiyasi. Alişer Navoiy nomidagi Toşkent davlat özbek tili va adabiyoti universiteti.','PhD dissertation. Alisher Navoi Tashkent State University of Uzbek Language and Literature.','Диссертация PhD. Ташкентский государственный университет узбекского языка и литературы имени Алишера Навои.','Doktora tezi. Ali Şir Nevâyî Taşkent Devlet Özbek Dili ve Edebiyatı Üniversitesi.'],'https://akrommalik.uz/haqida/'],
 ];

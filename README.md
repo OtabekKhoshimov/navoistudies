@@ -16,7 +16,7 @@ Natija `dist/` papkasida. Fayl sifatida ochiladigan koʻrinish uchun: `PREVIEW=1
 |---|---|
 | `content/works.mjs` | 34 asar: nomi, sanasi, sana asosi, hajmi, MAT tomi, Revan 808 varaqlari |
 | `content/site.mjs` | Interfeys matnlari, hayot yoʻli, kulliyotlar, nashrlar, manbalar |
-| `content/excerpts.json` | 368 parcha, har birida nashr sahifasi |
+| `content/excerpts.json` | 367 parcha, har birida nashr sahifasi |
 | `build.mjs` | Sahifalar, sitemap, TEI/CSV/JSON maʼlumotlar |
 | `static/` | Uslub, skript, shriftlar (OFL), rasmlar |
 | `content/articles.mjs` | Hayoti haqida qisqa maqolalar (4 tilda) |
@@ -47,3 +47,11 @@ Hozir sayt hech qayerga chiqmaydi: workflow faqat qoʻlda ishga tushadi.
 3. Domen DNS yozuvlari: `A` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` uchun `CNAME` `otabekkhoshimov.github.io`.
 4. Settings → Pages → Custom domain: `navoistudies.org`, soʻng **Enforce HTTPS**.
 5. Actions → **Saytni chiqarish** → Run workflow. Keyin har push'da avtomatik chiqishi uchun `.github/workflows/pages.yml` ichida `push` qismini oching.
+
+## Shrift
+
+`static/fonts/nastaliq.woff2` faqat kerakli arab harflari bilan yengillashtirilgan (`tools/nastaliq.txt`). Yangi harf kerak boʻlsa, uni shu faylga qoʻshing va qayta yarating:
+
+```bash
+pyftsubset tools/nastaliq-full.woff2 --text-file=tools/nastaliq.txt --layout-features='*' --flavor=woff2 --output-file=static/fonts/nastaliq.woff2
+```
