@@ -50,6 +50,7 @@ ${alt}
 <link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="preload" href="${A('fonts/disp-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A('site.css')}?${ver}"><script>try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}</head>
 <body class="${cls}"><a class="skip" href="#main">${t('skip')}</a>
+<p class="beta">${t('beta')}</p>
 <header class="top"><a class="logo" href="${L('')}" aria-label="Navoi Studies, ${t('home')}">navoistudies.</a>
 <nav id="nav" aria-label="${t('menu')}">${nav.map(([q,k])=>`<a href="${L(q)}"${cur(q)}>${t(k)}</a>`).join('')}</nav>
 <div class="tools"><div class="langs" role="group" aria-label="${t('lang')}">${langs.map((x,i)=>`<a href="${abs(x.dir,nf?'':p)}" lang="${x.code}" hreflang="${x.code}" title="${x.name}"${i===li?' aria-current="true"':''}>${x.short}</a>`).join('')}</div>

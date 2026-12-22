@@ -19,6 +19,8 @@ export const ui = {
  search:['Izlaş','Search','Искать','Ara'],
  // bosh sahifa
  heroP:['Hazrat Alişer Navoiy asarlarining 100 jildlik naşri asosida jahon navoiyşunosligini birlaştiruvçi platforma.','A platform uniting Navoi studies worldwide, founded on the 100-volume edition of the works of Hazrat Alisher Navoi.','Платформа, объединяющая мировое навоиведение на основе 100-томного издания сочинений Хазрата Алишера Навои.','Hazret Ali Şîr Nevâyî’nin eserlerinin 100 ciltlik yayınını temel alan ve dünya Nevâyî araştırmalarını birleştiren platform.'],
+ // Tepadagi sinov yozuvi. Olib tashlash uchun build.mjs dagi "beta" qatorini öçiring.
+ beta:['Sayt test rejimida işlamoqda.','This site is running in test mode.','Сайт работает в тестовом режиме.','Site test modunda çalışıyor.'],
  n_art:['Maqolalar','Articles','Статьи','Yazılar'],
  artH:['Hayotidan qisqa maqolalar','Short articles on his life','Короткие статьи о жизни','Hayatından kısa yazılar'],
  artP:['Hazrat Navoiy hayotidan qisqa hikoyalar. Har birida voqea qaysi manbaga tayangani körsatilgan.','Short pieces on the life of Hazrat Navoi. Each one names the sources it rests on.','Короткие рассказы о жизни Хазрата Навои. В каждом указано, на какие источники он опирается.','Hazret Nevâyî’nin hayatından kısa yazılar. Her birinde olayın hangi kaynağa dayandığı gösterilir.'],
