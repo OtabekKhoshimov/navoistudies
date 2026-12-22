@@ -2,7 +2,7 @@
 // SITE=https://... sayt manzili (standart: navoistudies.org). DRAFT=1 sinov nashri: qidiruv tizimlariga yopiq, CNAME'siz.
 // PREVIEW=1 bo'lsa havolalar index.html bilan yoziladi (fayl sifatida ochish uchun).
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
-import {works,groups} from './content/works.mjs'; import * as C from './content/site.mjs';
+import {works,groups} from './content/works.mjs'; import * as C from './content/site.mjs'; import {articles,extra} from './content/articles.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dist'), SITE=process.env.SITE||'https://navoistudies.org', DRAFT=!!process.env.DRAFT, PREVIEW=!!process.env.PREVIEW;
 const BASE=new URL(SITE).pathname.replace(/\/$/,'')+'/';
 const ex=JSON.parse(fs.readFileSync(path.join(root,'content/excerpts.json'),'utf8'));
@@ -36,7 +36,7 @@ langs.forEach((lg,li)=>{
   const file=lg.dir+p+(nf?'':'index.html'), depth=(lg.dir+p).split('/').length-1, up=nf?BASE:'../'.repeat(depth)||'./';
   const abs=(d,q)=>{const [a,hash]=q.split('#');return up+d+a+(PREVIEW&&(a===''||a.endsWith('/'))?'index.html':'')+(hash?'#'+hash:'')};
   const L=q=>abs(lg.dir,q), A=q=>up+q;
-  const nav=[['volumes/','n_vol'],['works/','n_works'],['corpus/','n_corpus'],['manuscripts/','n_ms'],['life/','n_life'],['research/','n_res']];
+  const nav=[['volumes/','n_vol'],['works/','n_works'],['corpus/','n_corpus'],['manuscripts/','n_ms'],['life/','n_life'],['articles/','n_art'],['research/','n_res']];
   const cur=q=>p.startsWith(q)?(p===q?' aria-current="page"':' aria-current="true"'):'';
   const T1=p===''&&!nf?`Navoi Studies. ${t('tagline')}`:`${h} · Navoi Studies`;
   const url=SITE+'/'+lg.dir+p;
@@ -75,14 +75,17 @@ ${alt}
  const strip=L=>`<div class="strip" role="img" aria-label="${esc(t('r808H'))}">${rWorks.map(w=>`<i class="g-${w.g}" style="flex-grow:${w.r808[1]-w.r808[0]+1}" title="${esc(title(w))}, ${w.r808.join('–')}">${w.r808[1]-w.r808[0]>44?`<span>${title(w)}</span>`:''}</i>`).join('')}</div>`;
  const legend=`<ul class="legend">${Object.entries(groups).map(([k,v])=>`<li><i class="g-${k}"></i>${T(v)}</li>`).join('')}</ul>`;
 
+ const acard=(a,L,h='h2')=>`<a class="acard" href="${L(`articles/${a.id}/`)}"><small>${a.y}</small><${h}>${T(a.t)}</${h}><p>${T(a.d)}</p></a>`;
+
  // ---- Bosh sahifa
  const picks=['fs-q068','bb-q002','si-q018','lm-q018','fs-q058','si-q041','ha-q016'].map(i=>ex.find(e=>e.id===i));
  page('',{h:'Navoi Studies',desc:`${t('tagline')}. ${t('heroP')}`,cls:'home',ld:{'@context':'https://schema.org','@type':'WebSite',name:'Navoi Studies',url:SITE+'/'+lg.dir,inLanguage:lg.code,description:t('tagline'),about:{'@type':'Person',name:t('name'),birthDate:'1441-02-09',deathDate:'1501-01-03'}},
- body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name').replace(/ (\S+)$/,' <em>$1</em>')}</h1><p class="lead">${t('triad')}</p><p>${t('heroP')}</p>${search(L,'hq')}<dl class="stats">${[[works.length,'s_w'],[100,'s_v'],[ex.length,'s_e'],[C.kull.length,'s_k']].map(([n,k])=>`<div><dt>${n}</dt><dd>${t(k)}</dd></div>`).join('')}</dl></div><p class="shamsa" lang="chg" dir="rtl"><span><span>علی‌شیر</span> <span>نوایی</span></span></p></div>
+ body:({L})=>`<section class="hero"><div class="wrap hgrid"><div><h1>${t('name').replace(/ (\S+)$/,' <em>$1</em>')}</h1><p class="lead">${t("triad")}</p><p class="heroP">${t("heroP")}</p>${search(L,'hq')}<dl class="stats">${[[works.length,'s_w'],[100,'s_v'],[ex.length,'s_e'],[C.kull.length,'s_k']].map(([n,k])=>`<div><dt>${n}</dt><dd>${t(k)}</dd></div>`).join('')}</dl></div><p class="shamsa" lang="chg" dir="rtl"><span><span>علی‌شیر</span> <span>نوایی</span></span></p></div>
  <a class="shelf" href="${L('volumes/')}">${facade()}<span class="wrap cap">${t('shelfCap')}</span></a></section><div class="tiles"></div>
  <section class="hikmat"><div class="wrap"><h2 class="vh">${t('verseH')}</h2>${picks.map((e,i)=>`<figure${i?' hidden':''}><blockquote lang="chg">${verse(e)}</blockquote><figcaption><a href="${L(`works/${e.w}/#${e.id}`)}">${cite(e)}</a></figcaption></figure>`).join('')}<button type="button" class="btn" id="another">${t('another')}</button></div></section>
  <section class="wrap sec"><div class="sh"><h2>${t('worldH')}</h2><p>${t('worldP')}</p></div><div class="cards six">${['fs','gs','lt','ml','ha','mq'].map(i=>card(byId[i],L)).join('')}</div><p><a class="more" href="${L('works/')}">${t('allWorks')} (${works.length})</a></p></section>
  <section class="dark"><div class="wrap sec"><div class="sh"><h2>${t('msH')}</h2><p>${t('msP')}</p></div>${strip(L)}${legend}<p><a class="more" href="${L('manuscripts/')}">${t('msMore')}</a></p></div></section>
+ <section class="wrap sec"><div class="sh"><h2>${t('artH')}</h2><p>${t('artP')}</p></div><div class="arts">${['hidden-book','khamsa','ikhlasiya'].map(i=>acard(articles.find(a=>a.id===i),L,'h3')).join('')}</div><p><a class="more" href="${L('articles/')}">${t('artAll')} (${articles.length})</a></p></section>
  <section class="warm"><div class="wrap sec two"><div class="box"><h2>${t('lifeH')}</h2><ol class="mini">${C.life.filter(x=>x[5]).map(x=>`<li><b>${x[0]}</b><span>${T(x[2])}</span></li>`).join('')}</ol><p><a class="more" href="${L('life/')}">${t('lifeMore')}</a></p></div>
  <div class="box"><h2>${t('resH')}</h2><p>${t('resP')}</p><ol class="books">${C.five.map(x=>`<li>${T(x[0])}</li>`).join('')}</ol><p><a class="more" href="${L('research/')}">${t('resMore')}</a></p></div></div></section>`});
 
@@ -124,8 +127,17 @@ ${alt}
  page('life/',{h:t('n_life'),desc:t('lifeP'),body:({L})=>head(t('n_life'),t('lifeP'))+`<section class="wrap sec"><ol class="tl">${C.life.map(x=>`<li${x[5]?' class="key"':''}><b>${x[0]}</b><div><h2>${T(x[2])}</h2><p>${T(x[3])}</p><small>${x[4]}</small></div></li>`).join('')}</ol></section>
  <section class="dark"><div class="wrap sec"><div class="sh"><h2>${t('chronH')}</h2><p>${t('chronP')}</p></div>${legend}<div class="chron"><div class="axis" aria-hidden="true">${[1465,1470,1475,1480,1485,1490,1495,1500].map(y=>`<span style="left:${X(y)}%">${y}</span>`).join('')}</div>${dated.map(w=>`<a href="${L(`works/${w.id}/`)}"><span>${title(w)}</span><em><i class="g-${w.g}${'ak'.includes(w.basis)?'':' est'}" style="left:${X(w.range[0])}%;width:${(X(w.range[1]+1)-X(w.range[0])).toFixed(2)}%"></i></em><b>${dateOf(w)}</b></a>`).join('')}</div></div></section>`});
 
+ // ---- Maqolalar
+ page('articles/',{h:t('n_art'),desc:t('artP'),body:({L})=>head(t('n_art'),t('artP'))+`<div class="wrap sec"><div class="arts">${articles.map(a=>acard(a,L)).join('')}</div></div>`});
+ articles.forEach((a,i)=>{const pv=articles[i-1],nx=articles[i+1];
+  page(`articles/${a.id}/`,{h:T(a.t),desc:T(a.d),ld:{'@context':'https://schema.org','@type':'Article',headline:T(a.t),description:T(a.d),inLanguage:lg.code,about:{'@type':'Person',name:t('name')},publisher:{'@type':'Organization',name:'Navoi Studies'},url:`${SITE}/${lg.dir}articles/${a.id}/`},
+  body:({L})=>`<article>${head(T(a.t),T(a.d))}<div class="wrap wgrid"><aside><h2>${t('artS')}</h2><dl><div><dt>${t('year')}</dt><dd>${a.y}</dd></div></dl><ul class="asrc">${a.w.map(w=>`<li><a href="${L(`works/${w}/`)}">${title(byId[w])}</a></li>`).join('')}${[...a.x,'n'].map(k=>`<li>${T(extra[k])}</li>`).join('')}</ul></aside>
+  <div class="read art">${a.b[li].map(x=>`<p>${esc(x)}</p>`).join('')}
+  <nav class="pn" aria-label="${t('n_art')}">${pv?`<a href="${L(`articles/${pv.id}/`)}"><small>${t('aPrev')}</small>${T(pv.t)}</a>`:'<span></span>'}${nx?`<a href="${L(`articles/${nx.id}/`)}"><small>${t('aNext')}</small>${T(nx.t)}</a>`:''}</nav><div><a class="more" href="${L('articles/')}">${t('artAll')}</a></div></div></div></article>`});
+ });
+
  // ---- Tadqiqotlar
- page('research/',{h:t('n_res'),desc:t('resPageP'),body:()=>head(t('n_res'),t('resPageP'))+`<section class="wrap sec"><div class="sh"><h2>${t('resH')}</h2><p>${t('resP')}</p><p><span class="st wip">${t('forth')}</span></p></div><ol class="five">${C.five.map(x=>`<li><h3>${T(x[0])}</h3><p>${T(x[1])}</p></li>`).join('')}</ol></section>
+ page('research/',{h:t('n_res'),desc:t('resPageP'),body:({L})=>head(t('n_res'),t('resPageP'))+`<section class="wrap sec"><div class="sh"><h2>${t('resH')}</h2><p>${t('resP')}</p><p><span class="st wip">${t('forth')}</span></p></div><ol class="five">${C.five.map(x=>`<li><h3>${T(x[0])}</h3><p>${T(x[1])}</p></li>`).join('')}</ol><p class="mono">${t('monoP')} <a href="${L('articles/')}">${t('artAll')}</a></p></section>
  <section class="dark"><div class="wrap sec"><h2>${t('edsH')}</h2><div class="eds">${C.eds.map(([y,n,a,b])=>`<div><b>${n}</b><div><h3>${T(a)}</h3><p>${y}. ${T(b)}</p></div></div>`).join('')}</div></div></section>
  <section class="wrap sec"><div class="sh"><h2>${t('genH')}</h2><p>${t('genP')}</p></div><div class="gens">${C.gens.map(([y,a,b])=>`<div><h3>${T(a)}</h3><b>${y}</b><p>${b.split(', ').join('<br>')}</p></div>`).join('')}</div></section>
  <section class="wrap sec"><h2>${t('studH')}</h2><ul class="mini">${C.studies.map(([i,y,a,n,d,u])=>`<li><b>${y}</b><span><a href="${u}">${T(n)}</a><br>${T(a)}. ${T(d)}</span></li>`).join('')}</ul></section>

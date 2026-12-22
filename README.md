@@ -19,6 +19,7 @@ Natija `dist/` papkasida. Fayl sifatida ochiladigan koʻrinish uchun: `PREVIEW=1
 | `content/excerpts.json` | 368 parcha, har birida nashr sahifasi va monografiya izohi |
 | `build.mjs` | Sahifalar, sitemap, TEI/CSV/JSON maʼlumotlar |
 | `static/` | Uslub, skript, shriftlar (OFL), rasmlar |
+| `content/articles.mjs` | Hayoti haqida qisqa maqolalar (4 tilda). Monografiya matni saytga qoʻyilmaydi |
 | `tools/ornament.mjs` | Bezaklar: shamsa, kitob muqovasi, koshin, belgi (`node tools/ornament.mjs`) |
 | `tools/extract_excerpts.py` | Monografiyadan parcha ajratuvchi |
 
