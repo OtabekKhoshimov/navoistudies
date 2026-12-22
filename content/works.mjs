@@ -1,5 +1,4 @@
 // Asarlar katalogi. Til tartibi hamma joyda: [uz, en, ru, tr].
-// Sanalar, hajm va varaqlar: "Navoiyşunoslik asoslari", 1–5-jildlar (asosan 2-jild, 10-bob).
 // basis: a = şoirning öz taʼrixi, r = nisbiy dalil, k = qölyozma kolofoni, s = tadqiqotçilar xulosasi
 export const groups = {
   lyric: ['Devonlar va lirika','Divans and lyric poetry','Диваны и лирика','Divanlar ve lirik şiir'],

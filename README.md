@@ -16,12 +16,11 @@ Natija `dist/` papkasida. Fayl sifatida ochiladigan koʻrinish uchun: `PREVIEW=1
 |---|---|
 | `content/works.mjs` | 34 asar: nomi, sanasi, sana asosi, hajmi, MAT tomi, Revan 808 varaqlari |
 | `content/site.mjs` | Interfeys matnlari, hayot yoʻli, kulliyotlar, nashrlar, manbalar |
-| `content/excerpts.json` | 368 parcha, har birida nashr sahifasi va monografiya izohi |
+| `content/excerpts.json` | 368 parcha, har birida nashr sahifasi |
 | `build.mjs` | Sahifalar, sitemap, TEI/CSV/JSON maʼlumotlar |
 | `static/` | Uslub, skript, shriftlar (OFL), rasmlar |
-| `content/articles.mjs` | Hayoti haqida qisqa maqolalar (4 tilda). Monografiya matni saytga qoʻyilmaydi |
+| `content/articles.mjs` | Hayoti haqida qisqa maqolalar (4 tilda) |
 | `tools/ornament.mjs` | Bezaklar: shamsa, kitob muqovasi, koshin, belgi (`node tools/ornament.mjs`) |
-| `tools/extract_excerpts.py` | Monografiyadan parcha ajratuvchi |
 
 Koʻp tilli qiymatlar tartibi doim `[uz, en, ru, tr]`. Oʻzbekcha matn isloh qilingan imloda (ş, ç, ö, ğ) yoziladi; amaldagi imlo saytda avtomatik koʻrsatiladi.
 
@@ -33,7 +32,7 @@ Koʻp tilli qiymatlar tartibi doim `[uz, en, ru, tr]`. Oʻzbekcha matn isloh qil
 {"w": "fs", "l": ["birinchi misra", "ikkinchi misra"], "p": "554", "v": 4, "n": 861, "id": "fs-q091"}
 ```
 
-`w` asar kodi, `p` MAT sahifasi, `v` va `n` monografiya jildi va izoh raqami. `id` eʼlon qilingach oʻzgarmaydi: iqtiboslar unga tayanadi.
+`w` asar kodi, `p` MAT sahifasi. `id` eʼlon qilingach oʻzgarmaydi: iqtiboslar unga tayanadi.
 
 ## Toʻliq matnlar
 

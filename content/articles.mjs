@@ -1,13 +1,11 @@
-// Hazrat Navoiy hayoti haqida qisqa maqolalar. "Navoiyşunoslik asoslari" kitobining matni saytga qoʻyilmaydi:
-// maqolalar undagi maʼlumotlar asosida yangidan yoziladi. Til tartibi: [uz, en, ru, tr].
+// Hazrat Navoiy hayoti haqida qisqa maqolalar. Til tartibi: [uz, en, ru, tr].
 // y - yil, t - sarlavha, d - qisqa mazmun, b - xatboshilar, w - manba boʻlgan asarlar, x - boshqa manbalar.
 export const extra = {
  k:['Xondamir, “Makorimul-axloq”','Khwandamir, Makarim al-akhlaq','Хондамир, «Макарим ал-ахлак»','Hândmîr, Mekârimü’l-ahlâk'],
  h:['Xondamir, “Habibus-siyar”','Khwandamir, Habib al-siyar','Хондамир, «Хабиб ас-сийар»','Hândmîr, Habîbü’s-siyer'],
  b:['Bobur, “Boburnoma”','Babur, Baburnama','Бабур, «Бабур-наме»','Bâbür, Bâbürnâme'],
  r:['Mirxond, “Ravzatus-safo”','Mirkhwand, Rawzat al-safa','Мирхонд, «Раузат ас-сафа»','Mîrhând, Ravzatü’s-safâ'],
- m:['Abdurazzoq Samarqandiy, “Matlaʼus-saʼdayn”','Abd al-Razzaq Samarqandi, Matla al-sadayn','Абдарраззак Самарканди, «Матла ас-садайн»','Abdürrezzâk Semerkandî, Matlau’s-sa‘deyn'],
- n:['“Navoiyşunoslik asoslari”, 2-jild (naşrga tayyorlanmoqda)','Foundations of Navoi Studies, vol. 2 (forthcoming)','«Основы навоиведения», т. 2 (готовится к изданию)','Nevâyî Araştırmalarının Temelleri, c. 2 (yayına hazırlanıyor)']};
+ m:['Abdurazzoq Samarqandiy, “Matlaʼus-saʼdayn”','Abd al-Razzaq Samarqandi, Matla al-sadayn','Абдарраззак Самарканди, «Матла ас-садайн»','Abdürrezzâk Semerkandî, Matlau’s-sa‘deyn']};
 export const articles = [
 {id:'birth',y:'1441',w:[],x:['k','h'],
  t:['Tuğilgan kunini qayerdan bilamiz?','How do we know his birthday?','Откуда известен день его рождения?','Doğum gününü nereden biliyoruz?'],
