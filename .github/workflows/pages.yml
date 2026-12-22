@@ -19,10 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # DRAFT saytni qidiruv tizimlaridan yopadi. Ustoz maʼqullagach, "env" qismini olib tashlang.
       - run: node build.mjs
-        env:
-          DRAFT: "1"
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: d

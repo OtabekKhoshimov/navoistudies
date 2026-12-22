@@ -46,5 +46,4 @@ Hozir sayt hech qayerga chiqmaydi: workflow faqat qoʻlda ishga tushadi.
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Domen DNS yozuvlari: `A` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` uchun `CNAME` `otabekkhoshimov.github.io`.
 4. Settings → Pages → Custom domain: `navoistudies.org`, soʻng **Enforce HTTPS**.
-5. `.github/workflows/pages.yml` ichidagi `env` qismini ustoz maʼqullagach olib tashlang (u saytni qidiruv tizimlaridan yopadi).
-6. Actions → **Saytni chiqarish** → Run workflow. Keyin har push'da avtomatik chiqishi uchun `.github/workflows/pages.yml` ichida `push` qismini oching.
+5. Actions → **Saytni chiqarish** → Run workflow. Keyin har push'da avtomatik chiqishi uchun `.github/workflows/pages.yml` ichida `push` qismini oching.
