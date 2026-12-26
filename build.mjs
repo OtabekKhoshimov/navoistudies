@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} f
 import {works,groups} from './content/works.mjs'; import * as C from './content/site.mjs'; import {articles,extra} from './content/articles.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dist'), SITE=process.env.SITE||'https://navoistudies.org', DRAFT=!!process.env.DRAFT, PREVIEW=!!process.env.PREVIEW;
 // Google Analytics 4 o'lchov raqami (G-...). Bo'sh bo'lsa kod qo'yilmaydi; DRAFT, PREVIEW va boshqa manzilda ham o'chiq.
-const GA_ID=process.env.GA_ID||'';
+const GA_ID=process.env.GA_ID??'G-Z9071C0PH3';
 if(GA_ID&&!/^G-[A-Z0-9]+$/.test(GA_ID)) throw Error('GA_ID notoʻgʻri: '+GA_ID);
 const ga=GA_ID&&!DRAFT&&!PREVIEW&&SITE==='https://navoistudies.org'?`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}')</script>`:'';
 const BASE=new URL(SITE).pathname.replace(/\/$/,'')+'/';
