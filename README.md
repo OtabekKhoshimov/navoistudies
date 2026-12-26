@@ -48,6 +48,10 @@ Hozir sayt hech qayerga chiqmaydi: workflow faqat qoʻlda ishga tushadi.
 4. Settings → Pages → Custom domain: `navoistudies.org`, soʻng **Enforce HTTPS**.
 5. Actions → **Saytni chiqarish** → Run workflow. Keyin har push'da avtomatik chiqishi uchun `.github/workflows/pages.yml` ichida `push` qismini oching.
 
+## Statistika
+
+Google Analytics 4 `build.mjs` ichidagi `GA_ID` orqali ulanadi (`G-...`). Boʻsh boʻlsa, sahifalarga hech qanday kod qoʻyilmaydi. Sinov nashrlarida (`DRAFT`, `PREVIEW`) doim oʻchiq.
+
 ## Shrift
 
 `static/fonts/nastaliq.woff2` faqat kerakli arab harflari bilan yengillashtirilgan (`tools/nastaliq.txt`). Yangi harf kerak boʻlsa, uni shu faylga qoʻshing va qayta yarating:

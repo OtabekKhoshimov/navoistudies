@@ -4,6 +4,10 @@
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 import {works,groups} from './content/works.mjs'; import * as C from './content/site.mjs'; import {articles,extra} from './content/articles.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)), out=path.join(root,'dist'), SITE=process.env.SITE||'https://navoistudies.org', DRAFT=!!process.env.DRAFT, PREVIEW=!!process.env.PREVIEW;
+// Google Analytics 4 o'lchov raqami (G-...). Bo'sh bo'lsa kod qo'yilmaydi; DRAFT, PREVIEW va boshqa manzilda ham o'chiq.
+const GA_ID=process.env.GA_ID||'';
+if(GA_ID&&!/^G-[A-Z0-9]+$/.test(GA_ID)) throw Error('GA_ID notoʻgʻri: '+GA_ID);
+const ga=GA_ID&&!DRAFT&&!PREVIEW&&SITE==='https://navoistudies.org'?`<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}')</script>`:'';
 const BASE=new URL(SITE).pathname.replace(/\/$/,'')+'/';
 const ex=JSON.parse(fs.readFileSync(path.join(root,'content/excerpts.json'),'utf8'));
 const {ui,langs}=C, byId=Object.fromEntries(works.map(w=>[w.id,w])), exBy=Object.groupBy(ex,e=>e.w);
@@ -50,7 +54,7 @@ langs.forEach((lg,li)=>{
 ${alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Navoi Studies"><meta property="og:title" content="${esc(T1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(`${t('name')}. ${t('triad')}`)}"><meta property="og:locale" content="${['uz_UZ','en_US','ru_RU','tr_TR'][li]}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${A('img/icon.svg')}" type="image/svg+xml"><link rel="icon" href="${A('favicon.ico')}" sizes="32x32"><link rel="apple-touch-icon" href="${A('img/touch.png')}"><link rel="preload" href="${A('fonts/disp-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${A('site.css')}?${ver}"><script>document.documentElement.classList.add('js');try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}</head>
+<link rel="stylesheet" href="${A('site.css')}?${ver}"><script>document.documentElement.classList.add('js');try{const m=localStorage.getItem('ns-theme');if(m)document.documentElement.dataset.theme=m}catch{}</script>${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}${ga}</head>
 <body class="${cls}"><a class="skip" href="#main">${t('skip')}</a>
 <p class="beta">${t('beta')}</p>
 <header class="top"><a class="logo" href="${L('')}" aria-label="Navoi Studies, ${t('home')}">navoistudies.</a>
